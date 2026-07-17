@@ -1,6 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+const ADMIN_URL =
+  (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api").replace(/\/api\/?$/, "") + "/admin/";
+
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -22,7 +25,7 @@ export default function Navbar() {
           {user?.role === "customer" && <Link to="/dashboard">My Policies</Link>}
           {user?.role === "agent" && <Link to="/agent">Agent Dashboard</Link>}
           {(user?.role === "admin" || user?.is_staff) && (
-            <a href="http://127.0.0.1:8000/admin/" target="_blank" rel="noreferrer">
+            <a href={ADMIN_URL} target="_blank" rel="noreferrer">
               Admin Panel
             </a>
           )}
